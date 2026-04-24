@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABSOLUTE 관리팀 매뉴얼</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1B2A4A;
+  --navy-dark: #111d33;
+  --navy-light: #243659;
+  --gold: #C9A84C;
+  --gold-light: #e8c96a;
+  --gold-pale: #fdf3dc;
+  --red: #c0392b;
+  --red-pale: #fdecea;
+  --green: #1a6b3a;
+  --green-pale: #e8f5ee;
+  --teal: #1a6b6b;
+  --teal-pale: #e0f4f4;
+  --orange: #b05a00;
+  --orange-pale: #fef3e2;
+  --purple: #5b3a8a;
+  --purple-pale: #f0eaf8;
+  --gray-50: #f9f9f9;
+  --gray-100: #f2f2f2;
+  --gray-200: #e5e5e5;
+  --gray-400: #aaa;
+  --gray-600: #666;
+  --text: #1a1a1a;
+  --sidebar-w: 280px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: #f0f2f5;
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 56px;
+  background: var(--navy-dark);
+  display: flex; align-items: center; gap: 16px;
+  padding: 0 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+.topbar-logo {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 24px; color: var(--gold); letter-spacing: 3px;
+  white-space: nowrap;
+}
+.topbar-title {
+  font-size: 13px; color: rgba(255,255,255,0.5);
+  font-weight: 300; white-space: nowrap;
+}
+.search-wrap {
+  flex: 1; max-width: 480px; margin-left: auto;
+  position: relative;
+}
+.search-input {
+  width: 100%; padding: 8px 40px 8px 14px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  color: #fff; font-size: 14px;
+  font-family: 'Noto Sans KR', sans-serif;
+  outline: none; transition: all .2s;
+}
+.search-input::placeholder { color: rgba(255,255,255,0.35); }
+.search-input:focus {
+  background: rgba(255,255,255,0.14);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+}
+.search-icon {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  color: rgba(255,255,255,0.4); font-size: 16px; pointer-events: none;
+}
+.search-results-dropdown {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+  background: #fff; border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  max-height: 400px; overflow-y: auto;
+  display: none; z-index: 200;
+}
+.search-results-dropdown.show { display: block; }
+.sr-item {
+  padding: 12px 16px; cursor: pointer;
+  border-bottom: 1px solid var(--gray-100);
+  transition: background .15s;
+}
+.sr-item:hover { background: var(--gold-pale); }
+.sr-item:last-child { border-bottom: none; }
+.sr-cat { font-size: 10px; color: var(--gold); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.sr-title { font-size: 14px; font-weight: 600; color: var(--navy); margin: 2px 0; }
+.sr-preview { font-size: 12px; color: var(--gray-600); line-height: 1.4; }
+.sr-preview mark { background: rgba(201,168,76,0.35); color: var(--navy); border-radius: 2px; }
+.sr-empty { padding: 20px; text-align: center; color: var(--gray-400); font-size: 13px; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  position: fixed; top: 56px; left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--navy);
+  overflow-y: auto; z-index: 50;
+  padding-bottom: 24px;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+
+.nav-section { padding: 16px 0 4px; }
+.nav-section-label {
+  padding: 0 18px 6px;
+  font-size: 9px; font-weight: 700; letter-spacing: 2px;
+  color: rgba(255,255,255,0.3); text-transform: uppercase;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 18px; cursor: pointer;
+  color: rgba(255,255,255,0.65); font-size: 13px; font-weight: 400;
+  transition: all .15s; position: relative;
+  border-left: 3px solid transparent;
+}
+.nav-item:hover { background: rgba(255,255,255,0.07); color: #fff; }
+.nav-item.active {
+  background: rgba(201,168,76,0.12);
+  color: var(--gold); font-weight: 600;
+  border-left-color: var(--gold);
+}
+.nav-icon { width: 18px; text-align: center; font-size: 15px; flex-shrink: 0; }
+.nav-badge {
+  margin-left: auto; background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.5); font-size: 10px;
+  padding: 1px 7px; border-radius: 10px;
+}
+.nav-item.active .nav-badge { background: rgba(201,168,76,0.25); color: var(--gold); }
+
+/* ── MAIN ── */
+.main {
+  margin-left: var(--sidebar-w);
+  margin-top: 56px;
+  padding: 32px 36px;
+  min-height: calc(100vh - 56px);
+}
+
+/* ── PAGE ── */
+.page { display: none; }
+.page.active { display: block; animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── DASHBOARD ── */
+.dash-hero {
+  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-light) 100%);
+  border-radius: 16px; padding: 36px 40px;
+  color: #fff; margin-bottom: 28px;
+  position: relative; overflow: hidden;
+}
+.dash-hero::before {
+  content: 'ABSOLUTE';
+  position: absolute; right: -10px; top: 50%; transform: translateY(-50%);
+  font-family: 'Bebas Neue', cursive;
+  font-size: 120px; color: rgba(255,255,255,0.04);
+  letter-spacing: 4px; pointer-events: none;
+}
+.dash-hero h1 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 36px; color: var(--gold); letter-spacing: 3px; margin-bottom: 6px;
+}
+.dash-hero p { font-size: 14px; color: rgba(255,255,255,0.6); font-weight: 300; }
+.dash-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-bottom: 28px; }
+.dash-card {
+  background: #fff; border-radius: 12px; padding: 20px;
+  border: 1px solid var(--gray-200); cursor: pointer;
+  transition: all .2s; border-top: 4px solid transparent;
+}
+.dash-card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+.dash-card-icon { font-size: 28px; margin-bottom: 10px; }
+.dash-card-title { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.dash-card-desc { font-size: 12px; color: var(--gray-600); line-height: 1.5; }
+
+/* ── SECTION HEADER ── */
+.page-header { margin-bottom: 28px; }
+.page-header h2 {
+  font-size: 26px; font-weight: 900; color: var(--navy);
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 4px;
+}
+.page-header p { font-size: 13px; color: var(--gray-600); }
+
+/* ── BLOCKS ── */
+.block { background: #fff; border-radius: 12px; padding: 24px; margin-bottom: 20px; border: 1px solid var(--gray-200); }
+.block-title {
+  font-size: 16px; font-weight: 700; color: var(--navy);
+  border-left: 4px solid var(--gold); padding-left: 12px;
+  margin-bottom: 16px;
+}
+
+/* ── TIMELINE ── */
+.timeline { display: flex; flex-direction: column; gap: 0; }
+.tl-item { display: flex; gap: 0; }
+.tl-time {
+  width: 120px; flex-shrink: 0;
+  background: var(--navy); color: var(--gold);
+  font-size: 12px; font-weight: 700;
+  padding: 14px 12px; text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  line-height: 1.4;
+}
+.tl-item:first-child .tl-time { border-radius: 8px 0 0 0; }
+.tl-item:last-child .tl-time { border-radius: 0 0 0 8px; }
+.tl-body {
+  flex: 1; padding: 14px 18px;
+  font-size: 14px; color: var(--text);
+  border-bottom: 1px solid var(--gray-100);
+  display: flex; align-items: center; line-height: 1.6;
+}
+.tl-item:nth-child(even) .tl-body { background: var(--gray-50); }
+.tl-item:first-child .tl-body { border-radius: 0 8px 0 0; }
+.tl-item:last-child .tl-body { border-radius: 0 0 8px 0; border-bottom: none; }
+
+/* ── STEPS TABLE ── */
+.steps-table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; }
+.steps-table thead th {
+  background: var(--navy); color: #fff;
+  padding: 11px 14px; font-size: 12px; font-weight: 700; text-align: left;
+}
+.steps-table thead th:first-child { width: 44px; text-align: center; }
+.steps-table tbody tr { border-bottom: 1px solid var(--gray-100); }
+.steps-table tbody tr:last-child { border-bottom: none; }
+.steps-table tbody tr:nth-child(even) { background: var(--gray-50); }
+.steps-table tbody td { padding: 12px 14px; font-size: 13px; vertical-align: top; line-height: 1.6; }
+.steps-table .td-num {
+  text-align: center; font-weight: 800; font-size: 15px;
+  color: #fff; background: var(--navy);
+  width: 44px;
+}
+.steps-table .td-label { font-weight: 700; color: var(--navy); width: 140px; background: #EBF2FA; }
+
+/* ── INFO TABLE ── */
+.info-table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; }
+.info-table thead th { background: var(--navy); color: #fff; padding: 11px 14px; font-size: 12px; font-weight: 700; text-align: left; }
+.info-table tbody tr { border-bottom: 1px solid var(--gray-100); }
+.info-table tbody tr:last-child { border-bottom: none; }
+.info-table tbody tr:nth-child(even) { background: var(--gray-50); }
+.info-table tbody td { padding: 11px 14px; font-size: 13px; vertical-align: top; line-height: 1.6; }
+.info-table .td-key { font-weight: 700; color: var(--navy); background: #EBF2FA; width: 160px; }
+
+/* ── CHECKLIST ── */
+.checklist { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.checklist li {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 14px; background: var(--gray-50);
+  border-radius: 8px; font-size: 13px; line-height: 1.6;
+  cursor: pointer; transition: background .15s;
+  border: 1px solid var(--gray-200);
+}
+.checklist li:hover { background: var(--gold-pale); }
+.checklist li.checked { background: var(--green-pale); text-decoration: line-through; color: var(--gray-400); }
+.check-box {
+  width: 20px; height: 20px; border: 2px solid var(--gray-400);
+  border-radius: 4px; flex-shrink: 0; margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; transition: all .15s;
+}
+.checklist li.checked .check-box { background: var(--green); border-color: var(--green); color: #fff; }
+.check-label { flex: 1; }
+.check-sub { font-size: 11px; color: var(--gray-600); margin-top: 2px; }
+
+/* ── ALERT BOXES ── */
+.alert {
+  border-radius: 10px; padding: 14px 18px; margin-bottom: 14px;
+  font-size: 13px; line-height: 1.7;
+  border-left: 5px solid;
+}
+.alert-warn { background: var(--red-pale); border-color: var(--red); }
+.alert-warn .alert-title { color: var(--red); font-weight: 700; margin-bottom: 6px; }
+.alert-info { background: var(--teal-pale); border-color: var(--teal); }
+.alert-info .alert-title { color: var(--teal); font-weight: 700; margin-bottom: 6px; }
+.alert-tip { background: var(--gold-pale); border-color: var(--gold); }
+.alert-tip .alert-title { color: var(--orange); font-weight: 700; margin-bottom: 6px; }
+.alert li { margin-left: 16px; margin-bottom: 2px; }
+
+/* ── PATH BOX ── */
+.path-box {
+  background: var(--gold-pale); border: 1px solid var(--gold);
+  border-radius: 8px; padding: 10px 16px; margin-bottom: 16px;
+  font-size: 13px; color: var(--navy);
+  display: flex; align-items: center; gap: 8px;
+}
+.path-label { font-weight: 800; color: var(--orange); flex-shrink: 0; }
+.path-arrow { color: var(--gold); }
+
+/* ── TAGS ── */
+.tag {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  padding: 2px 9px; border-radius: 20px; margin-right: 4px;
+}
+.tag-daily { background: #1a6b6b1a; color: var(--teal); }
+.tag-weekly { background: #5b3a8a1a; color: var(--purple); }
+.tag-monthly { background: #c0392b1a; color: var(--red); }
+.tag-important { background: var(--red-pale); color: var(--red); }
+
+/* ── SUPPLY TABLE ── */
+.supply-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.supply-card {
+  border: 1px solid var(--gray-200); border-radius: 10px; padding: 16px;
+  background: #fff;
+}
+.supply-item { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.supply-where { font-size: 12px; color: var(--teal); font-weight: 600; margin-bottom: 4px; }
+.supply-note { font-size: 12px; color: var(--gray-600); line-height: 1.5; }
+
+/* ── SEARCH HIGHLIGHT ── */
+.hl { background: rgba(201,168,76,0.4); border-radius: 2px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  :root { --sidebar-w: 0px; }
+  .sidebar { transform: translateX(-280px); width: 280px; transition: transform .3s; }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; padding: 20px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-logo">ABSOLUTE</div>
+  <div class="topbar-title">관리팀 매뉴얼</div>
+  <div class="search-wrap">
+    <input class="search-input" id="searchInput" type="text" placeholder="업무 검색... (예: 미납, 시험, 환불)">
+    <span class="search-icon">🔍</span>
+    <div class="search-results-dropdown" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="nav-section">
+    <div class="nav-section-label">시작하기</div>
+    <div class="nav-item active" data-page="dashboard" onclick="goto(this)">
+      <span class="nav-icon">🏠</span> 홈 대시보드
+    </div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-label">일과 루틴</div>
+    <div class="nav-item" data-page="daily-routine" onclick="goto(this)">
+      <span class="nav-icon">📅</span> 하루 일과 타임라인
+    </div>
+    <div class="nav-item" data-page="open-checklist" onclick="goto(this)">
+      <span class="nav-icon">✅</span> 오픈 전 체크리스트
+    </div>
+    <div class="nav-item" data-page="close-checklist" onclick="goto(this)">
+      <span class="nav-icon">🔒</span> 마감 루틴
+    </div>
+    <div class="nav-item" data-page="weekly-checklist" onclick="goto(this)">
+      <span class="nav-icon">📋</span> 주간·월간 체크리스트
+    </div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-label">학생 관리</div>
+    <div class="nav-item" data-page="consult" onclick="goto(this)">
+      <span class="nav-icon">📞</span> 신입생 상담
+    </div>
+    <div class="nav-item" data-page="exam" onclick="goto(this)">
+      <span class="nav-icon">📝</span> 시험 관리
+    </div>
+    <div class="nav-item" data-page="absence" onclick="goto(this)">
+      <span class="nav-icon">📲</span> 결석 연락 절차
+    </div>
+    <div class="nav-item" data-page="dropout" onclick="goto(this)">
+      <span class="nav-icon">🚪</span> 중단자 처리
+    </div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-label">결제·장부</div>
+    <div class="nav-item" data-page="payment" onclick="goto(this)">
+      <span class="nav-icon">💳</span> 결제·현금영수증
+    </div>
+    <div class="nav-item" data-page="refund" onclick="goto(this)">
+      <span class="nav-icon">↩️</span> 환불 처리 기준
+    </div>
+    <div class="nav-item" data-page="unpaid" onclick="goto(this)">
+      <span class="nav-icon">💰</span> 미납 관리
+    </div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-label">내신·교재</div>
+    <div class="nav-item" data-page="naesin" onclick="goto(this)">
+      <span class="nav-icon">📚</span> 내신 기간 운영
+    </div>
+    <div class="nav-item" data-page="scan" onclick="goto(this)">
+      <span class="nav-icon">🖨️</span> 스캔·PDF 작업
+    </div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-label">시설·비품</div>
+    <div class="nav-item" data-page="cleaning" onclick="goto(this)">
+      <span class="nav-icon">🧹</span> 청결 체크리스트
+    </div>
+    <div class="nav-item" data-page="supplies" onclick="goto(this)">
+      <span class="nav-icon">📦</span> 비품 주문 가이드
+    </div>
+    <div class="nav-item" data-page="siboги" onclick="goto(this)">
+      <span class="nav-icon">🔔</span> 시보기 설정
+    </div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-label">주의 사항</div>
+    <div class="nav-item" data-page="tips" onclick="goto(this)">
+      <span class="nav-icon">⚠️</span> 신입 필독 포인트
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ══════════════════ DASHBOARD ══════════════════ -->
+<div class="page active" id="page-dashboard">
+  <div class="dash-hero">
+    <h1>관리팀 업무 매뉴얼</h1>
+    <p>신규 담당자 완전 온보딩 가이드 · 검색하거나 카테고리를 클릭해 바로 확인하세요</p>
+  </div>
+  <div class="dash-grid">
+    <div class="dash-card" onclick="goto(null,'daily-routine')" style="border-top-color:#1B2A4A">
+      <div class="dash-card-icon">📅</div>
+      <div class="dash-card-title">하루 일과 타임라인</div>
+      <div class="dash-card-desc">1:30PM 출근부터 10PM 마감까지 시간별 흐름</div>
+    </div>
+    <div class="dash-card" onclick="goto(null,'open-checklist')" style="border-top-color:#1a6b6b">
+      <div class="dash-card-icon">✅</div>
+      <div class="dash-card-title">오픈 전 체크리스트</div>
+      <div class="dash-card-desc">청소·시험지·결제 오픈 전 완료 항목</div>
+    </div>
+    <div class="dash-card" onclick="goto(null,'consult')" style="border-top-color:#C9A84C">
+      <div class="dash-card-icon">📞</div>
+      <div class="dash-card-title">신입생 상담</div>
+      <div class="dash-card-desc">전화 문의 → 예약 → 당일 상담 전 과정</div>
+    </div>
+    <div class="dash-card" onclick="goto(null,'exam')" style="border-top-color:#5b3a8a">
+      <div class="dash-card-icon">📝</div>
+      <div class="dash-card-title">시험 관리</div>
+      <div class="dash-card-desc">시험 준비·감독·오답지도 전 과정</div>
+    </div>
+    <div class="dash-card" onclick="goto(null,'payment')" style="border-top-color:#1a6b3a">
+      <div class="dash-card-icon">💳</div>
+      <div class="dash-card-title">결제·현금영수증</div>
+      <div class="dash-card-desc">카드·현금·취소·이월 처리 방법</div>
+    </div>
+    <div class="dash-card" onclick="goto(null,'refund')" style="border-top-color:#c0392b">
+      <div class="dash-card-icon">↩️</div>
+      <div class="dash-card-title">환불 처리 기준</div>
+      <div class="dash-card-desc">회차 기준 환불 계산 방법</div>
+    </div>
+    <div class="dash-card" onclick="goto(null,'unpaid')" style="border-top-color:#b05a00">
+      <div class="dash-card-icon">💰</div>
+      <div class="dash-card-title">미납 관리</div>
+      <div class="dash-card-desc">미납 조회·자동발송·독촉 타이밍</div>
+    </div>
+    <div class="dash-card" onclick="goto(null,'naesin')" style="border-top-color:#1a6b3a">
+      <div class="dash-card-icon">📚</div>
+      <div class="dash-card-title">내신 기간 운영</div>
+      <div class="dash-card-desc">교재 구성·직보·스캔·단어시험</div>
+    </div>
+    <div class="dash-card" onclick="goto(null,'supplies')" style="border-top-color:#5b3a8a">
+      <div class="dash-card-icon">📦</div>
+      <div class="dash-card-title">비품 주문</div>
+      <div class="dash-card-desc">소모품별 주문처·주문 타이밍</div>
+    </div>
+    <div class="dash-card" onclick="goto(null,'siboги')" style="border-top-color:#C9A84C">
+      <div class="dash-card-icon">🔔</div>
+      <div class="dash-card-title">시보기 설정</div>
+      <div class="dash-card-desc">타이머 종 알람 설정·삭제 방법</div>
+    </div>
+    <div class="dash-card" onclick="goto(null,'tips')" style="border-top-color:#c0392b">
+      <div class="dash-card-icon">⚠️</div>
+      <div class="dash-card-title">신입 필독 포인트</div>
+      <div class="dash-card-desc">자주 놓치는 실수 TOP 6</div>
+    </div>
+    <div class="dash-card" onclick="goto(null,'dropout')" style="border-top-color:#666">
+      <div class="dash-card-icon">🚪</div>
+      <div class="dash-card-title">중단자 처리</div>
+      <div class="dash-card-desc">퇴원 접수부터 환불·인원 정리까지</div>
+    </div>
+  </div>
+  <div class="alert alert-warn">
+    <div class="alert-title">⚠️ 신입 담당자 — 첫 주 꼭 읽어야 할 것들</div>
+    <ul>
+      <li>종시/학정은 반드시 바탕화면 복사본 열어두기 (마이박스 ❌)</li>
+      <li>현금영수증 발행 후 아카 '결제완료' 처리까지 세트로</li>
+      <li>시험 감독 시 핸드폰 수거 빠짐없이</li>
+      <li>결석 연락: 학생 먼저 → 무응답 시 학부모</li>
+      <li>마감 시 서명된 시간표 사진 단체카톡 업로드까지 완료해야 퇴근</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════ 하루 일과 타임라인 ══════════════════ -->
+<div class="page" id="page-daily-routine">
+  <div class="page-header">
+    <h2>📅 하루 일과 타임라인</h2>
+    <p>출근부터 퇴근까지 시간 순서대로 해야 할 일</p>
+  </div>
+  <div class="alert alert-info"><div class="alert-title">📌 수업 시간</div>4시 / 5시 30분 / 7시 / 8시 30분 (각 1시간 30분) · 시험은 수업 시작 20~40분 전</div>
+  <div class="block">
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">1:30 PM<br>이전 출근</div><div class="tl-body">전날 뽑아둔 일일 종합시간표 확인 + 선생님 싸인 확인 · 선생님들과 인사</div></div>
+      <div class="tl-item"><div class="tl-time">2:30 PM</div><div class="tl-body">📸 전체 카톡방에 시간표 사진 찍어 <strong>출근 현황 올리기</strong></div></div>
+      <div class="tl-item"><div class="tl-time">~3:30 PM</div><div class="tl-body">오픈 전 체크리스트 완료 (청소·시험지·결제·비품 등 → 체크리스트 페이지 참고)</div></div>
+      <div class="tl-item"><div class="tl-time">4:00 PM~</div><div class="tl-body">학생 응대 시작 · 수업·시험 환경 조성 · 데스크홀 및 클리닉실 소란 정돈</div></div>
+      <div class="tl-item"><div class="tl-time">수업 전후<br>각 20~30분</div><div class="tl-body">시험 관리 — 파일에서 해당 학생 시험지 미리 체크, 감독 및 핸드폰 수거<br><small style="color:#888">시험 2개면 40분 전 / 1개면 20분 전 시작</small></div></div>
+      <div class="tl-item"><div class="tl-time">각 수업<br>시작 직전</div><div class="tl-body">미출석 학생 카톡 → 무응답·결석 시 <strong>학부모님께 안내 카톡</strong> 발송</div></div>
+      <div class="tl-item"><div class="tl-time">8:30 PM<br>수업 입실 후</div><div class="tl-body">여자화장실·홀·복도 쓰레기 분류해 외부 쓰레기통 처리 · 분리수거</div></div>
+      <div class="tl-item"><div class="tl-time">9:30 PM</div><div class="tl-body">마감 준비 — 쓰레기통 정리 · 익일 시간표 출력 · 종합시간표에 특이사항 기록</div></div>
+      <div class="tl-item"><div class="tl-time">10:00 PM<br>퇴근</div><div class="tl-body">⚡ 에어컨·히터·모니터 등 전원 전부 차단 · 중앙제어 우측 하단 동시정지 버튼 확인<br>📸 서명된 시간표 사진 단체카톡방 업로드 → <strong>완료 후 퇴근</strong></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 오픈 전 체크리스트 ══════════════════ -->
+<div class="page" id="page-open-checklist">
+  <div class="page-header">
+    <h2>✅ 오픈 전 체크리스트</h2>
+    <p>1:30PM 출근 후 3:30PM 오픈 전까지 완료해야 할 항목</p>
+  </div>
+  <div class="block">
+    <div class="block-title">🧹 환경 정리</div>
+    <ul class="checklist" id="cl-open-clean">
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">청소기 돌리기<div class="check-sub">전체 공간 한 바퀴 · 머리카락·먼지·종이 조각 제거</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">유리·창문 닦기<div class="check-sub">지문 자국 발견 시 윈덱스 사용</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">슬리퍼 정리<div class="check-sub">입구 슬리퍼 가지런히 정돈</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">화장실 소모품<div class="check-sub">휴지·핸드타월·물비누 잔량 확인 및 보충</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">다과류 보충<div class="check-sub">건빵·커피·종이컵 등 확인 후 채워넣기</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">식수대·정수기 물받이<div class="check-sub">물 있으면 비우기, 지저분하면 닦기</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">냉장고 얼음 트레이<div class="check-sub">비어 있으면 반드시 채우기</div></div></li>
+    </ul>
+  </div>
+  <div class="block">
+    <div class="block-title">📂 시험지·서류 준비</div>
+    <ul class="checklist">
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">시험지 폴더 정리<div class="check-sub">당일 수업 있는 반 학생들 시험지 폴더 → 데스크 앞쪽 배치</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">원장님 반 시험지 출력<div class="check-sub">원장님 담당 학생 시험지 별도 출력</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">종시·학정 바탕화면 열기<div class="check-sub">⚠️ 마이박스 말고 반드시 바탕화면 복사본 사용</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">상담 예정 있으면 인터뷰시트·시험지 미리 준비</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">각 단어시험지 파일에 시험지 20장 이상 구비 확인</div></li>
+    </ul>
+  </div>
+  <div class="block">
+    <div class="block-title">💳 결제·현금영수증</div>
+    <ul class="checklist">
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">당일 현금영수증 발행<div class="check-sub">발행 내역 확인 → 완료 후 어머님께 안내 카톡</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">아카 현금 결제 처리<div class="check-sub">현금 결제 건 → 아카에서 '결제완료' 상태로 넘기기</div></div></li>
+    </ul>
+  </div>
+  <div class="block">
+    <div class="block-title">📋 종합시간표 작성</div>
+    <ul class="checklist">
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">종합시간표 변동사항 확인<div class="check-sub">결석·지각·수업이동·보강 미리 체크</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">결제 안내 나간 학생 이름 연필로 체크</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">전날 결석자 보강일지 각 선생님방에 전달</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">원장님 수업일지 확인 후 시험지 준비</div></li>
+    </ul>
+    <div class="alert alert-tip" style="margin-top:14px;margin-bottom:0">
+      <div class="alert-title">💡 2:30 PM</div>
+      일일 종합시간표 사진 찍어 전체 카톡방 업로드
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 마감 루틴 ══════════════════ -->
+<div class="page" id="page-close-checklist">
+  <div class="page-header">
+    <h2>🔒 마감 루틴</h2>
+    <p>9:30PM ~ 10:00PM 퇴근 전 반드시 완료</p>
+  </div>
+  <div class="block">
+    <ul class="checklist">
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">쓰레기통 비우기<div class="check-sub">여자화장실·데스크·자습실·복도·홀·현관 전부 확인 · 분리수거</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">홀·클리닉실 책상 정리<div class="check-sub">책상 위 쓸고, 연필자국은 소독수로 닦기</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">익일 시간표 출력<div class="check-sub">엑셀 시간표 → 날짜 이름 변경 후 다음날 시간표 출력 및 복사본 생성</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">물통 확인<div class="check-sub">잔량 확인 → 부족하면 본 카톡에서 풀무원생수 주문</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">종합시간표 특이사항 기록<div class="check-sub">결석자·지각자·중단자·전화 등 기록 / 결석 보강일지 수거 후 작성</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">당일 교재비 아카 입력 및 카톡 안내</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">복사기 용지 확인 후 보충</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">⚡ 전자기기 전원 전부 차단<div class="check-sub">에어컨·히터·모니터·홀 전등 · 중앙제어 우측 하단 동시정지 버튼 ✅</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">모든 강의실 전원 차단·소등·창문 닫기</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">📸 서명된 시간표 사진 → 단체카톡방 업로드<div class="check-sub">이것까지 완료해야 하루 업무 완료!</div></div></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════ 주간·월간 체크리스트 ══════════════════ -->
+<div class="page" id="page-weekly-checklist">
+  <div class="page-header">
+    <h2>📋 주간·월간 체크리스트</h2>
+    <p>매일 하는 업무 외 요일별·날짜별 정기 업무</p>
+  </div>
+  <div class="block">
+    <div class="block-title">요일별 정기 업무</div>
+    <table class="info-table">
+      <thead><tr><th>요일</th><th>업무 내용</th></tr></thead>
+      <tbody>
+        <tr><td class="td-key">월요일</td><td>영어과 회의 시 현수강생 종시 인원 확인 후 입장 · 교재 구비 현황 확인 · 필요 물품 확인(생수·비품) · 각 단어시험지 파일 20장 이상 구비 · 화분 물주기 · 인터뷰시트·신입생 자료 체크 · 창문 청소(윈덱스)</td></tr>
+        <tr><td class="td-key">화요일</td><td>슬리퍼 개수 확인 및 채우기 · 정문 유리 및 강의실 창문 청소(윈덱스) · 식수대 물받침 비우고 세척</td></tr>
+        <tr><td class="td-key">수요일</td><td>홀 및 클리닉 책상 걸레로 닦기 · 학원 카페·홈페이지 관리(수정·보안)</td></tr>
+        <tr><td class="td-key">목요일</td><td>이면지함 확인 및 보충 · 전등 확인 · 신입생 개인정보 동의서 배부·수거 (학생정보에 계좌·연락처 기입)</td></tr>
+        <tr><td class="td-key">금요일</td><td>블로그 게시글 관리(신규 수업·시험 결과·분석) · 무선 청소기 상태 점검 · 퇴근 전 쓰레기·분리수거 비우기</td></tr>
+        <tr><td class="td-key">토요일</td><td>종합시간표 차주 날짜로 변경 · 평일 미완 업무 확인(교재 제본·스캔·단어시험 제작)</td></tr>
+        <tr><td class="td-key">일요일</td><td>내신기간 출근 (해당 기간만)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="block">
+    <div class="block-title">날짜별 월간 업무</div>
+    <table class="info-table">
+      <thead><tr><th style="width:100px">날짜</th><th>업무 내용</th></tr></thead>
+      <tbody>
+        <tr><td class="td-key">1일</td><td>결제 안내 나가는 날 — 할인 적용·신입생 수강료·중단자 처리 등 아카 확인 · 에어컨/히터 필터 청소 (계절별)</td></tr>
+        <tr><td class="td-key">5일</td><td>미수금 안내 문자 2차 — 1차 안내 후 아직 결제 안 된 학생들</td></tr>
+        <tr><td class="td-key">7~10일</td><td>월별 학생인원현황 작성 및 확인</td></tr>
+        <tr><td class="td-key">15일</td><td>미수금 안내 문자 (에어컨·공기청정기·선풍기·히터 청소 — 계절별)</td></tr>
+        <tr><td class="td-key">20일</td><td>신입생 및 퇴원생 현황 정리</td></tr>
+        <tr><td class="td-key">29~30일</td><td>결제일 이틀 전 — 차월 교육비 안내 발송 · 추가수강·중단 특이사항 확인</td></tr>
+        <tr><td class="td-key">말일</td><td>결석 보강일지 확인 · 수업일지 인쇄(이면지 활용) · 현금 시재 마감(원장님 보고)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="block">
+    <div class="block-title">🔧 분기별 업무</div>
+    <ul class="checklist">
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">에어컨 필터 청소 (봄 가동 전)</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">히터 필터 청소 (가을 가동 전)</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">프로젝터 필터 청소 (송풍기 이용)</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">신년 종합시간표 파일 만들기 (1월)</div></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════ 신입생 상담 ══════════════════ -->
+<div class="page" id="page-consult">
+  <div class="page-header">
+    <h2>📞 신입생 상담</h2>
+    <p>처음 전화 문의부터 등록 완료까지 전 과정</p>
+  </div>
+  <div class="block">
+    <div class="block-title">1단계. 전화 문의 시 확인 사항</div>
+    <table class="steps-table">
+      <thead><tr><th>No</th><th>항목</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td class="td-num">1</td><td class="td-label">학생 이름·학교</td><td>이름과 재학 학교 확인</td></tr>
+        <tr><td class="td-num">2</td><td class="td-label">소개자 확인</td><td>소개해 주신 분이 있는지 여쭤보기</td></tr>
+        <tr><td class="td-num">3</td><td class="td-label">타학원 시간표</td><td>특히 내신기간에는 시간표 조율 불가 → 타학원 시간표 미리 확인 필수</td></tr>
+        <tr><td class="td-num">4</td><td class="td-label">이전 학원</td><td>어디 다녔는지, 얼마나 다녔는지 확인</td></tr>
+        <tr><td class="td-num">5</td><td class="td-label">직전 성적</td><td>등록 원하는 과목의 직전 시험 성적 확인</td></tr>
+        <tr><td class="td-num">6</td><td class="td-label">학원 소개</td><td>아래 멘트 참고</td></tr>
+      </tbody>
+    </table>
+    <div class="alert alert-tip" style="margin-top:14px;margin-bottom:0">
+      <div class="alert-title">📢 전화 소개 멘트 (그대로 활용)</div>
+      영어·수학은 주 3회 90분, 국어는 주 2회 90분, 과학은 주 1회 120분 수업입니다.<br>
+      영어는 수업 전 30분 시험이 있어 실제 체감 시간은 약 2시간입니다.<br>
+      내신 기간(4~5주)에는 토·일요일도 보충 수업이 있습니다.<br>
+      영어·수학은 테스트 후 반 배정 / 국어·과학은 시간표 확인 후 바로 배정합니다.
+    </div>
+  </div>
+  <div class="alert alert-warn">
+    <div class="alert-title">⚠️ 반드시 사전 확인</div>
+    미술학원·체대입시·고3 학생은 상담 전 반드시 원장님/부원장님과 상의 후 진행<br>
+    총 원생 수·학교별 원생 수·학생 점수 등 세부 학원 정보 질문 → "알려드리기 어렵습니다"로 유도
+  </div>
+  <div class="block">
+    <div class="block-title">2단계. 상담 예약 잡기</div>
+    <table class="steps-table">
+      <thead><tr><th>No</th><th>항목</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td class="td-num">1</td><td class="td-label">스케줄 확인</td><td>예약 전 반드시 원장님/부원장님 일정 먼저 확인</td></tr>
+        <tr><td class="td-num">2</td><td class="td-label">시간 조율</td><td>어머님 희망 시간 확인 후 원장님과 조율</td></tr>
+        <tr><td class="td-num">3</td><td class="td-label">상담비 안내</td><td>영어·수학 상담비 3만원 입금 확인 후 시간 확정 (첫 달 교육비에서 차감)</td></tr>
+        <tr><td class="td-num">4</td><td class="td-label">대기 안내</td><td>아이 테스트 30분 동안 어머님 복도 대기 발생 → 사전 안내</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="block">
+    <div class="block-title">3단계. 상담 당일 진행</div>
+    <table class="steps-table">
+      <thead><tr><th>No</th><th>담당</th><th>해야 할 일</th></tr></thead>
+      <tbody>
+        <tr><td class="td-num">1</td><td class="td-label">관리팀</td><td>준비된 테스트지 제공 · 어머님께 음료 권유</td></tr>
+        <tr><td class="td-num">2</td><td class="td-label">관리팀</td><td>어머님: 복도 의자 대기 안내</td></tr>
+        <tr><td class="td-num">3</td><td class="td-label">원장님</td><td>아이: 문법 테스트 → 강의실 → 리딩 테스트 + 상담</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="block">
+    <div class="block-title">4단계. 등록 확정 후 처리</div>
+    <ul class="checklist">
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">학생 카톡방 생성 · 배정된 반 톡방 초대</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">학부모님께 원비·시간표 안내 (카톡)</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">신입생 안내 (카페 가입·출결 시스템)</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">아카 입학 처리<div class="check-sub">첫 수업 날짜 수정 · 할인 선택 · 일할 계산 초기청구 · 교재 입력 · 상담비 3만원 미리 넘기기</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">종시·학정 세트로 업데이트</div></li>
+    </ul>
+  </div>
+  <div class="block">
+    <div class="block-title">5단계. 첫 수업 날</div>
+    <ul class="checklist">
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">사진 찍어 전체톡에 식별번호·학교·학년·수강과목·이름 올리기</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">아카·학정에 사진 삽입</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">학원 안내 및 강의실 안내</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">출결 시스템 안내 · 카페 가입 확인</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">종시에 첫 수업 표시 (초록 형광펜)</div></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════ 시험 관리 ══════════════════ -->
+<div class="page" id="page-exam">
+  <div class="page-header">
+    <h2>📝 시험 관리</h2>
+    <p>수업 전·중·후 시험 운영 전 과정</p>
+  </div>
+  <div class="block">
+    <div class="block-title">수업 전 시험 준비</div>
+    <table class="steps-table">
+      <thead><tr><th>No</th><th>항목</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td class="td-num">1</td><td class="td-label">분위기 조성</td><td>수업 20분 전부터 시험 환경 만들기 — 자습실 학생들도 자리 착석 안내</td></tr>
+        <tr><td class="td-num">2</td><td class="td-label">사전 공지</td><td>"20분 후 시험지 나눠줄게요" 미리 공지<br><small>오늘 기본 단어 5~8개 이상 틀리면 쓰고 갑니다. 꼭 공부해 오세요!</small></td></tr>
+        <tr><td class="td-num">3</td><td class="td-label">시험지 배부</td><td>시험 1개 → 20분 전 / 시험 2개 → 40분 전 시작</td></tr>
+        <tr><td class="td-num">4</td><td class="td-label">감독</td><td>돌아다니며 감독 · 앉아서 다른 행동 금지 · 핸드폰 등 불필요한 물건 책상에서 치우게 하기</td></tr>
+        <tr><td class="td-num">5</td><td class="td-label">답지 준비</td><td>감독하면서 동시에 채점 답지 준비 (출근 직후 미리 준비하면 더 좋음)</td></tr>
+        <tr><td class="td-num">6</td><td class="td-label">채점 전환</td><td>끝난 학생부터 빠르게 답지 교환 → 채점 · 수업 시작 5분 전 바꿔서 채점하도록 유도</td></tr>
+      </tbody>
+    </table>
+    <div class="alert alert-warn" style="margin-top:14px;margin-bottom:0">시험지 버전 불일치 주의 — 입문/기본/날짜 다른 경우 반드시 담당 선생님께 알릴 것 (예: "오늘 ○○은 입문 봤어요")</div>
+  </div>
+  <div class="block">
+    <div class="block-title">예외 상황 처리</div>
+    <table class="info-table">
+      <thead><tr><th>상황</th><th>처리 방법</th></tr></thead>
+      <tbody>
+        <tr><td class="td-key">수업 전 시험 못 본 경우</td><td>수업 후 응시할 수 있도록 안내</td></tr>
+        <tr><td class="td-key">특별한 사정</td><td>다른 요일로 약속 잡기 + 해당 날짜에 카톡·전화로 반드시 리마인드</td></tr>
+        <tr><td class="td-key">터무니없이 틀린 경우</td><td>시험지 회수 → 수업 후 재시험</td></tr>
+        <tr><td class="td-key">⚠️ 시험이 자주 밀리는 경우</td><td>학원 생활 문제 신호 — 민감하게 대응, 상황 파악 필요</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="block">
+    <div class="block-title">시험 후 오답 지도</div>
+    <table class="info-table">
+      <thead><tr><th>종류</th><th>후속 조치</th></tr></thead>
+      <tbody>
+        <tr><td class="td-key">단어 시험 오답</td><td>★(별표) = 30번 쓰기 / △(세모) = 15번 쓰기 / 문장 = 5번 쓰기</td></tr>
+        <tr><td class="td-key">불성실한 학생</td><td>직접 검사 or 수업 후 남아서 쓰고 가도록 지도</td></tr>
+        <tr><td class="td-key">문법 시험 오답</td><td>오답노트에 문제·해답·이유 찾아보도록 지도</td></tr>
+        <tr><td class="td-key">검사 완료 시</td><td>데스크에서 싸인 확인 → 사물함 보관</td></tr>
+      </tbody>
+    </table>
+    <div class="alert alert-tip" style="margin-top:14px;margin-bottom:0">사물함 2달에 한 번 확인 · 시험지 가득 찬 학생은 L파일에 담아 지우개·샤프심과 함께 돌려줘도 OK</div>
+  </div>
+  <div class="block">
+    <div class="block-title">클리닉실 관리</div>
+    <p style="font-size:13px;line-height:1.8;color:#333">소란스럽거나 휴대폰 이용하면 즉시 주의 → 계속 걸리면 수거함에 넣기<br>틈틈이 지우개가루 정리 · 불필요한 물건 바닥에 놓지 않도록 지도</p>
+  </div>
+</div>
+
+<!-- ══════════════════ 결석 연락 ══════════════════ -->
+<div class="page" id="page-absence">
+  <div class="page-header">
+    <h2>📲 결석 연락 절차</h2>
+    <p>미출석 학생 확인 및 학부모 안내</p>
+  </div>
+  <div class="block">
+    <div class="block-title">연락 단계</div>
+    <table class="steps-table">
+      <thead><tr><th>No</th><th>대상</th><th>조치</th></tr></thead>
+      <tbody>
+        <tr><td class="td-num">1</td><td class="td-label">미출석 학생</td><td>수업 30분 전 (5시/6시 30분/8시) 미출석 학생에게 먼저 전화 또는 카톡</td></tr>
+        <tr><td class="td-num">2</td><td class="td-label">무응답·결석 답장</td><td>학부모(어머님)에게 별도 안내 카톡 발송</td></tr>
+        <tr><td class="td-num">3</td><td class="td-label">결석 확정</td><td>결석대장 / 일일 종합시간표에 기록 · 각 선생님 시간표 윗 공간에 결석자 기입</td></tr>
+      </tbody>
+    </table>
+    <div class="alert alert-warn" style="margin-top:14px;margin-bottom:0">첫 타임 결석 여부는 선생님께 한 번 확인 · 사전 공지 없는 지각 10분 이상 시 등원 시간 체크</div>
+  </div>
+</div>
+
+<!-- ══════════════════ 결제·현금영수증 ══════════════════ -->
+<div class="page" id="page-payment">
+  <div class="page-header">
+    <h2>💳 결제·현금영수증</h2>
+    <p>카드·현금·취소·이월 처리 방법</p>
+  </div>
+  <div class="block">
+    <div class="block-title">카드 결제 처리</div>
+    <div class="path-box"><span class="path-label">경로</span> 데스크 결제(1관) → 결제항목 √ → 납입알림&신용카드연동 √ → 납입처리</div>
+    <table class="steps-table">
+      <thead><tr><th>No</th><th>항목</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td class="td-num">1</td><td class="td-label">장부 기재</td><td>결제 요일·카드사·교육비 기간·금액 기재</td></tr>
+        <tr><td class="td-num">2</td><td class="td-label">교재비 확인</td><td>교재비 포함 여부 반드시 확인 · 교재명까지 장부 기재</td></tr>
+        <tr><td class="td-num">3</td><td class="td-label">영수증 처리</td><td>영수증 상단에 학생 이름·학교·해당 월 기입 후 최소 1달 보관</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="block">
+    <div class="block-title">현금 입금 시 현금영수증 발행</div>
+    <table class="steps-table">
+      <thead><tr><th>No</th><th>항목</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td class="td-num">1</td><td class="td-label">번호 확인</td><td>아카 메모에 발행 번호 없으면 어머님께 확인</td></tr>
+        <tr><td class="td-num">2</td><td class="td-label">필요 없는 경우</td><td>자진 발행 진행 (부모님 확인 답변 필수)</td></tr>
+        <tr><td class="td-num">3</td><td class="td-label">단말기 순서</td><td>전화번호 → 현금영수증 버튼 / 사업자 → ② / 자진발행 → ③</td></tr>
+        <tr><td class="td-num">4</td><td class="td-label">완료 안내</td><td>발행 완료 후 어머님께 카톡 안내 · 관리팀 완료 공지</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="block">
+    <div class="block-title">납입 취소 방법</div>
+    <table class="info-table">
+      <thead><tr><th>상황</th><th>취소 방법</th></tr></thead>
+      <tbody>
+        <tr><td class="td-key">카드 변경·당일 재결제</td><td>납입내역 해당 금액 더블클릭 → 사유 입력 → 납입취소 (기록 안 남음)</td></tr>
+        <tr><td class="td-key">중단·시간 지난 취소</td><td>승인내역 해당 금액 더블클릭 → 사유 입력 → 납입취소 (기록 남음)</td></tr>
+        <tr><td class="td-key">인터넷 결제 취소</td><td>인터넷카드에서 취소 가능</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="block">
+    <div class="block-title">이월 처리 (여러 과목 수강 중 중단 과목 발생 시)</div>
+    <p style="font-size:13px;line-height:1.9;color:#333">다음달 수강료 발생 → 이월할 해당 달 과목 클릭 → 이월처리 → 이월 금액 입력 → 다음달 수강료 클릭 → 닫기 → 이월 확인</p>
+  </div>
+</div>
+
+<!-- ══════════════════ 환불 처리 ══════════════════ -->
+<div class="page" id="page-refund">
+  <div class="page-header">
+    <h2>↩️ 환불 처리 기준</h2>
+    <p>수업 회차 기준 환불 계산 방법</p>
+  </div>
+  <div class="block">
+    <div class="block-title">환불 가능 기준</div>
+    <table class="info-table">
+      <thead><tr><th>상황</th><th>처리 기준</th></tr></thead>
+      <tbody>
+        <tr><td class="td-key">수업 3회 이하 진행</td><td>✅ 환불 가능</td></tr>
+        <tr><td class="td-key">수업 4회 이상 진행</td><td>❌ 환불 의무 없음 (1/2 이상 경과 시 동일)</td></tr>
+        <tr><td class="td-key">사전 고지 없는 결석</td><td>수업 진행된 것으로 처리</td></tr>
+        <tr><td class="td-key">사전 고지 결석 (보강 미완료)</td><td>보강 제외 후 4회 미만이면 환불 가능</td></tr>
+        <tr><td class="td-key">명절·여름휴가 2회 결석</td><td>보강 1회 진행 — 선생님 보강 일정 확인 필수</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="alert alert-info">
+    <div class="alert-title">💡 환불 계산 공식</div>
+    교육비 기준 <strong>8회/월</strong> (평균 9회 진행)<br>
+    <strong>환불액 = 결제금액 ÷ 8 × 미진행 횟수</strong><br><br>
+    예시: 36만원 결제 → 2회 미진행 → 36만원 ÷ 8 × 2 = <strong>9만원 환불</strong>
+  </div>
+  <div class="block">
+    <div class="block-title">환불 처리 절차</div>
+    <table class="steps-table">
+      <thead><tr><th>No</th><th>항목</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td class="td-num">1</td><td class="td-label">이유 확인</td><td>중단 이유 파악 → 단체톡방에 학교·학년·과목·담당샘·사유 공지</td></tr>
+        <tr><td class="td-num">2</td><td class="td-label">환불 계산</td><td>위 공식으로 환불액 계산</td></tr>
+        <tr><td class="td-num">3</td><td class="td-label">계좌 받기</td><td>환불 계좌번호·성함 받아 원장님께 전달</td></tr>
+        <tr><td class="td-num">4</td><td class="td-label">장부 처리</td><td>환불 내역 장부 기재 · 개인 장부 뒤집어 펀칭 후 지정 위치 보관</td></tr>
+        <tr><td class="td-num">5</td><td class="td-label">어머님 안내</td><td>환불 처리 완료 메시지 발송</td></tr>
+        <tr><td class="td-num">6</td><td class="td-label">인원 정리</td><td>종시·아카·학정에서 인원 카운팅 제외 처리</td></tr>
+      </tbody>
+    </table>
+    <div class="alert alert-tip" style="margin-top:14px;margin-bottom:0">재등록 가능성 있으니 장부·자료 잘 분류해 나중에 쉽게 찾을 수 있도록</div>
+  </div>
+</div>
+
+<!-- ══════════════════ 미납 관리 ══════════════════ -->
+<div class="page" id="page-unpaid">
+  <div class="page-header">
+    <h2>💰 미납 관리</h2>
+    <p>교육비 미납 조회·자동발송·독촉 타이밍</p>
+  </div>
+  <div class="block">
+    <div class="block-title">미납 현황 조회 방법</div>
+    <div class="path-box"><span class="path-label">경로</span> 수납관리 <span class="path-arrow">→</span> 수입/지출기록 <span class="path-arrow">→</span> 미납자관리 <span class="path-arrow">→</span> 납입/미납분석</div>
+    <table class="steps-table">
+      <thead><tr><th>No</th><th>항목</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td class="td-num">1</td><td class="td-label">조회 기간</td><td>예) 1월 전체: 2026-01-01 ~ 2026-01-31</td></tr>
+        <tr><td class="td-num">2</td><td class="td-label">전체 선택</td><td>왼쪽 반형태 목록 → 하단 [전체선택] 클릭</td></tr>
+        <tr><td class="td-num">3</td><td class="td-label">조회 실행</td><td>[조회] 클릭 → 오른쪽 납입·미납 분석표 확인</td></tr>
+        <tr><td class="td-num">4</td><td class="td-label">엑셀 저장</td><td>표 위 엑셀 아이콘 클릭 → 바로 저장</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="block">
+    <div class="block-title">자동 발송 설정</div>
+    <div class="path-box"><span class="path-label">경로</span> 수납관리 <span class="path-arrow">→</span> 미납자관리 <span class="path-arrow">→</span> 우측 [확장옵션] <span class="path-arrow">→</span> [수강료안내SMS설정]</div>
+    <table class="steps-table">
+      <thead><tr><th>No</th><th>항목</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td class="td-num">1</td><td class="td-label">확장옵션</td><td>미납자관리 우측 하단 [확장옵션] 클릭</td></tr>
+        <tr><td class="td-num">2</td><td class="td-label">SMS설정 진입</td><td>[수강료안내SMS설정] 클릭</td></tr>
+        <tr><td class="td-num">3</td><td class="td-label">발송 방식</td><td>'모바일결제' 옵션 선택</td></tr>
+        <tr><td class="td-num">4</td><td class="td-label">시간 설정</td><td>발송 시간 + 납입일 N일 전 입력 → [추가] 클릭</td></tr>
+        <tr><td class="td-num">5</td><td class="td-label">내용 선택</td><td>청구액표시 / 단순메시지 / 청구항목별 중 선택</td></tr>
+        <tr><td class="td-num">6</td><td class="td-label">저장</td><td>[설정] 클릭 → "수강료 납입안내 설정됨" 확인</td></tr>
+      </tbody>
+    </table>
+    <div class="alert alert-tip" style="margin-top:14px;margin-bottom:0">언제든 [해제] 버튼으로 자동 발송 중단 가능</div>
+  </div>
+  <div class="block">
+    <div class="block-title">독촉 발송 타이밍</div>
+    <table class="info-table">
+      <thead><tr><th>시점</th><th>해야 할 일</th></tr></thead>
+      <tbody>
+        <tr><td class="td-key">1일</td><td>결제 안내 1차 발송 (아카 자동 발생)</td></tr>
+        <tr><td class="td-key">5일</td><td>미납 안내 2차 (1차 후 아직 미결제 학생)</td></tr>
+        <tr><td class="td-key">15일</td><td>미납 안내 3차</td></tr>
+        <tr><td class="td-key">29~30일</td><td>차월 교육비 안내 발송</td></tr>
+        <tr><td class="td-key">입금 연락 시</td><td>교육비 + 교재비 동시 안내</td></tr>
+      </tbody>
+    </table>
+    <div class="alert alert-warn" style="margin-top:14px;margin-bottom:0">너무 늦은 시간·너무 자주 보내는 것 지양 · "늦어서 죄송하다"는 연락 → "아닙니다. 수업 있을 때 보내주시면 됩니다"</div>
+  </div>
+</div>
+
+<!-- ══════════════════ 내신 기간 ══════════════════ -->
+<div class="page" id="page-naesin">
+  <div class="page-header">
+    <h2>📚 내신 기간 운영</h2>
+    <p>약 4~5주 내신 기간 전체 프로세스</p>
+  </div>
+  <div class="block">
+    <div class="block-title">기본 구조</div>
+    <table class="info-table">
+      <thead><tr><th>항목</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td class="td-key">기간</td><td>약 4~5주</td></tr>
+        <tr><td class="td-key">선생님 근무</td><td>주 6~7일로 확대</td></tr>
+        <tr><td class="td-key">시간표</td><td>학교별·반별 재구성 — 사전 공지 완료 필수</td></tr>
+        <tr><td class="td-key">시험 범위 체크</td><td>6주 전부터 확인 — 나온 학교부터 미리 준비</td></tr>
+        <tr><td class="td-key">일정 관리</td><td>학교별 시험 일정 내신 종합 상황표에 기재 + 인원 확인</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="block">
+    <div class="block-title">교재 구성 및 인쇄</div>
+    <ul class="checklist">
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">기본 구성: 자습서 + EXAM 자료(워크북·실전 1·2회)</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">모의고사: 필요 번호만 편집 배부 (문제+해설+워크북+변형문제 한 세트)</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">모아찍기 (한 면에 두 장) — EXAM 워크북만</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">묶을 때 페이지 번호 삽입 + PDF 북마크 처리</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">OCR(글자 인식) 완료 → 텍스트 검색 가능하게</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">완성 교재 → 학교 내신 폴더에 저장 / 구버전은 (구) 폴더로 이동</div></li>
+    </ul>
+  </div>
+  <div class="block">
+    <div class="block-title">직보 (시험 전날 수업) 관리</div>
+    <div class="alert alert-info" style="margin-bottom:12px"><div class="alert-title">직보란?</div>영어 시험 전날 진행되는 수업</div>
+    <ul class="checklist">
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">시험 전주에 직보 일정이 제대로 잡혔는지 확인</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">잡히지 않은 반 → 즉시 일정 조율</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">타과목 시험으로 수업 빠지는 경우 사전 파악 → 이동 수업 편성</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">시험 끝나는 주도 수업 진행 권장 (보강이 나중에 애매해짐)</div></li>
+    </ul>
+  </div>
+  <div class="block">
+    <div class="block-title">내신 후 처리</div>
+    <ul class="checklist">
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">내신 첫 수업 때 학생들 시험지 지참 요청 → 스캔 보관</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">영어 외 타과목 시험지도 요청 → 전과목 스캔 (중등부 활용도 높음)</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">스캔 시 OCR + 북마크 처리까지 완료</div></li>
+    </ul>
+  </div>
+  <div class="block">
+    <div class="block-title">단어 시험 특이사항</div>
+    <ul class="checklist">
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">내신 기간 단어장 검사 및 시험 응시 평소보다 꼼꼼하게</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">중3 교과서 개정으로 과별 단어 없으면 데스크에서 직접 제작</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">복습 테스트 없는 경우 담당 선생님께 요청</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">모의고사 범위 단어 테스트 있는지 확인 — 없으면 제작</div></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════ 스캔·PDF ══════════════════ -->
+<div class="page" id="page-scan">
+  <div class="page-header">
+    <h2>🖨️ 스캔·PDF 작업</h2>
+    <p>기출·교재 디지털화 및 PDF 편집 방법</p>
+  </div>
+  <div class="block">
+    <div class="block-title">스캔 대상</div>
+    <ul class="checklist">
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">학교 기출 시험지 (영어·타과목 포함)</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">새 교재·교습용 책</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">리딩 교재 (정답·해설은 출판사 홈페이지 다운로드)</div></li>
+    </ul>
+  </div>
+  <div class="block">
+    <div class="block-title">PDF 작업 순서</div>
+    <table class="steps-table">
+      <thead><tr><th>No</th><th>작업</th><th>방법</th></tr></thead>
+      <tbody>
+        <tr><td class="td-num">1</td><td class="td-label">OCR 처리</td><td>글자 인식 → 텍스트 검색 가능하게</td></tr>
+        <tr><td class="td-num">2</td><td class="td-label">북마크 삽입</td><td>수업 중 원하는 페이지로 빠르게 이동 가능하도록</td></tr>
+        <tr><td class="td-num">3</td><td class="td-label">음원·부록</td><td>홈페이지에서 음원·해설 등 추가 자료 다운로드</td></tr>
+        <tr><td class="td-num">4</td><td class="td-label">페이지 삽입</td><td>Insert page → 삽입할 파일 열어두고 Open file에서 찾기</td></tr>
+        <tr><td class="td-num">5</td><td class="td-label">페이지 추출</td><td>Extract page → Immediately: 추출 후 바로 저장 / delete: 원본에서 삭제</td></tr>
+        <tr><td class="td-num">6</td><td class="td-label">회전</td><td>Rotate page: All=전체 / odd=홀수만 / even=짝수만</td></tr>
+        <tr><td class="td-num">7</td><td class="td-label">텍스트 편집</td><td>Edit → Text+object 같이 누르면 삭제·위치 조정 가능</td></tr>
+        <tr><td class="td-num">8</td><td class="td-label">인쇄</td><td>Print what: 1.document=원본만 / 2.document and markups=표시 포함</td></tr>
+        <tr><td class="td-num">9</td><td class="td-label">폴더 정리</td><td>파트별 폴더에 분류 저장</td></tr>
+      </tbody>
+    </table>
+    <div class="alert alert-warn" style="margin-top:14px;margin-bottom:0">📸 <strong>PDF 스냅샷 기능 (카메라 아이콘)</strong> — 수업 중 화면 캡처 시 가장 많이 사용 · 반드시 숙지</div>
+  </div>
+</div>
+
+<!-- ══════════════════ 청결 체크리스트 ══════════════════ -->
+<div class="page" id="page-cleaning">
+  <div class="page-header">
+    <h2>🧹 청결 체크리스트</h2>
+    <p>매일·주간 청결 유지 항목</p>
+  </div>
+  <div class="block">
+    <div class="block-title">매일 청결 체크</div>
+    <ul class="checklist">
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">청소기 돌리기<div class="check-sub">전체 공간 · 머리카락·먼지·종이 조각 · 바닥 얼룩 즉시 제거</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">정수기 물받이<div class="check-sub">물 있으면 비우기, 지저분하면 닦기</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">슬리퍼 정리 (틈틈이)</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">소모품 리필<div class="check-sub">여자 화장실·현관·탕비실·정수기 소모품 그날그날 확인·보충</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">냉장고 얼음 트레이 채우기</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">스테이플러 심 확인·보충</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">손잡이·책상 소독 (수시)</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">쓰레기통 비우기 (9시경)<div class="check-sub">여자화장실·데스크·자습실·복도·홀·현관 핸드타월 등</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">분리수거 철저히</div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">이면지 4등분 → 단어·문법 연습용 재활용</div></li>
+    </ul>
+  </div>
+  <div class="block">
+    <div class="block-title">주간 청결 체크</div>
+    <ul class="checklist">
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">화분 물주기 (주 1회)<div class="check-sub">한 번에 두 통이면 전체 가능 · 죽은 잎은 가위로 손질</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">창문·현관문 청소 (주 2회)<div class="check-sub">윈덱스로 닦기</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">카페 방문·관리 (일 1회)<div class="check-sub">가입 신청은 학생 이름인 경우만 수락</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">프린터 토너 교체 시<div class="check-sub">들어가는 부분이 위를 향하게 세워서 10번 흔들기</div></div></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════ 비품 주문 ══════════════════ -->
+<div class="page" id="page-supplies">
+  <div class="page-header">
+    <h2>📦 비품 주문 가이드</h2>
+    <p>소모품별 주문처·주문 타이밍 정리</p>
+  </div>
+  <div class="block">
+    <div class="block-title">비품 주문 목록</div>
+    <table class="info-table">
+      <thead><tr><th>비품</th><th>주문처</th><th>주문 타이밍 / 비고</th></tr></thead>
+      <tbody>
+        <tr><td class="td-key">생수 (풀무원)</td><td>본 카톡 채널</td><td>1~2통 남았을 때 요일 지정 메시지 주문</td></tr>
+        <tr><td class="td-key">A4 용지</td><td>쿠팡</td><td>2박스(5×2) 남았을 때 주문 → 다음 주 배달 · 내신 기간 미리 여유분</td></tr>
+        <tr><td class="td-key">제본 표지 (투명 0.2 PVC)</td><td>쿠팡</td><td>6~7천원대</td></tr>
+        <tr><td class="td-key">스프링 3:1 14.8</td><td>쿠팡</td><td>2박스 이하로 떨어지면 구매</td></tr>
+        <tr><td class="td-key">쓰레기 봉투 (75L)</td><td>편의점</td><td>3장 이하로 떨어지면 구매</td></tr>
+        <tr><td class="td-key">커피·녹차·종이컵·핸드타월·휴지</td><td>쿠팡</td><td>마지막 새 박스 뜯으면 구매</td></tr>
+        <tr><td class="td-key">흑백 토너</td><td>쿠팡</td><td>NPG90 (IMR2925) — 기종 확인 필수</td></tr>
+        <tr><td class="td-key">컬러 토너</td><td>쿠팡</td><td>NPG88 (IMR3925) — 기종 확인 필수</td></tr>
+      </tbody>
+    </table>
+    <div class="alert alert-tip" style="margin-top:14px;margin-bottom:0">비품 목록과 쿠팡 링크는 합리적인 가격인지 확인 후 원장님께 전달</div>
+  </div>
+  <div class="block">
+    <div class="block-title">프린터 관리</div>
+    <table class="info-table">
+      <thead><tr><th>상황</th><th>처리 방법</th></tr></thead>
+      <tbody>
+        <tr><td class="td-key">A/S 문의</td><td>프린토스 (구매처) — 프린터 박스에 포장 후 택배 발송</td></tr>
+        <tr><td class="td-key">간단한 문제</td><td>사이트 응급조치 → 초기화로 대부분 해결</td></tr>
+        <tr><td class="td-key">잉크 점검</td><td>2~3주에 한 번</td></tr>
+        <tr><td class="td-key">인쇄 품질 이상</td><td>설정 → 도구 → 헤드 청소 / 줄 불균일 시 정렬 실행 (1단계면 충분)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════ 시보기 설정 ══════════════════ -->
+<div class="page" id="page-siboги">
+  <div class="page-header">
+    <h2>🔔 시보기 설정</h2>
+    <p>타이머 종(시보기) 알람 설정·삭제 방법</p>
+  </div>
+  <div class="block">
+    <div class="block-title">버튼 위치 안내</div>
+    <table class="info-table">
+      <thead><tr><th>버튼</th><th>위치·기능</th></tr></thead>
+      <tbody>
+        <tr><td class="td-key">🔴 잠금 버튼</td><td>기기 오른쪽 상단 끝 빨간색 버튼 — 설정 모드 진입·종료</td></tr>
+        <tr><td class="td-key">기억 버튼</td><td>시간 저장 확정 버튼</td></tr>
+        <tr><td class="td-key">소거 버튼</td><td>저장된 알람 삭제 버튼</td></tr>
+      </tbody>
+    </table>
+    <div class="alert alert-info" style="margin-top:12px;margin-bottom:0">점멸등 깜빡임 = 설정 중 모드 · 점멸등 멈추고 초 움직임 = 정상 작동 중</div>
+  </div>
+  <div class="block">
+    <div class="block-title">① 알람 설정 (기억) 방법</div>
+    <table class="steps-table">
+      <thead><tr><th>No</th><th>동작</th><th>설명</th></tr></thead>
+      <tbody>
+        <tr><td class="td-num">1</td><td class="td-label">잠금 버튼 누르기</td><td>시간 표시가 깜빡이기 시작</td></tr>
+        <tr><td class="td-num">2</td><td class="td-label">요일·시간·분 선택</td><td>원하는 알람 시각으로 맞춤</td></tr>
+        <tr><td class="td-num">3</td><td class="td-label">음악(음원) 선택</td><td><strong>3번</strong> = 종소리 / <strong>4번</strong> = 22시 수업 종료 시간용</td></tr>
+        <tr><td class="td-num">4</td><td class="td-label">기억 버튼 누르기</td><td>해당 요일·시간 저장 완료</td></tr>
+        <tr><td class="td-num">5</td><td class="td-label">나머지 요일 반복</td><td>동일한 방법으로 전 요일 설정</td></tr>
+        <tr><td class="td-num">6</td><td class="td-label">현재 시각 맞추기</td><td>설정 완료 후 현재 시각으로 맞추고 잠금 버튼 다시 누르기</td></tr>
+      </tbody>
+    </table>
+    <div class="alert alert-warn" style="margin-top:12px;margin-bottom:0">설정 완료 후 반드시 현재 시각으로 되돌리고 잠금 버튼 한 번 더 눌러야 정상 작동</div>
+  </div>
+  <div class="block">
+    <div class="block-title">② 알람 삭제 (소거) 방법</div>
+    <table class="info-table">
+      <thead><tr><th>삭제 종류</th><th>방법</th></tr></thead>
+      <tbody>
+        <tr><td class="td-key">전체 삭제</td><td>소거 버튼 길게 누르기 → 점멸등이 알파벳으로 바뀜 → 요일 표시등이 월~일 순차 소등 → 전체 소등 = 일주일치 삭제 완료</td></tr>
+        <tr><td class="td-key">특정 요일만 삭제</td><td>잠금 버튼 누르기 → 저장된 시간 탐색 → 기억 표시에 빨간색 확인 → 소거 버튼 누르기 → 해당 기억만 삭제</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════ 중단자 처리 ══════════════════ -->
+<div class="page" id="page-dropout">
+  <div class="page-header">
+    <h2>🚪 중단자 처리</h2>
+    <p>퇴원 접수부터 환불·인원 정리까지</p>
+  </div>
+  <div class="block">
+    <div class="block-title">중단 연락 접수</div>
+    <table class="info-table">
+      <thead><tr><th>접수 경로</th><th>처리 방법</th></tr></thead>
+      <tbody>
+        <tr><td class="td-key">학부모님 직접 연락</td><td>이유 확인 → 단체톡방에 학교·학년·과목·담당샘·사유 공지</td></tr>
+        <tr><td class="td-key">학생 통해 접수</td><td>이유 확인 → 환불 금액 발생 시 부모님께 전달</td></tr>
+        <tr><td class="td-key">선생님 통해 접수</td><td>전화 드려 이유 확인 → 원장님께 전달</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="block">
+    <div class="block-title">중단 후 행정 처리</div>
+    <table class="steps-table">
+      <thead><tr><th>No</th><th>항목</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td class="td-num">1</td><td class="td-label">환불 확인</td><td>교육비 결제 내역 확인 후 환불 해당 여부 판단</td></tr>
+        <tr><td class="td-num">2</td><td class="td-label">환불 계산</td><td>결제금액 ÷ 8 × 미진행 횟수 = 환불액</td></tr>
+        <tr><td class="td-num">3</td><td class="td-label">계좌 확인</td><td>환불 계좌번호·성함 받아 원장님께 전달</td></tr>
+        <tr><td class="td-num">4</td><td class="td-label">장부 처리</td><td>환불 내역 기재 · 개인 장부 뒤집어 펀칭 후 지정 위치 보관</td></tr>
+        <tr><td class="td-num">5</td><td class="td-label">어머님 안내</td><td>환불 처리 완료 메시지 발송</td></tr>
+        <tr><td class="td-num">6</td><td class="td-label">인원 정리</td><td>종시·아카·학정에서 인원 카운팅 제외 처리</td></tr>
+      </tbody>
+    </table>
+    <div class="alert alert-tip" style="margin-top:12px;margin-bottom:0">재등록 가능성 있으니 장부·자료 잘 분류해두기</div>
+  </div>
+</div>
+
+<!-- ══════════════════ 신입 필독 포인트 ══════════════════ -->
+<div class="page" id="page-tips">
+  <div class="page-header">
+    <h2>⚠️ 신입 필독 포인트</h2>
+    <p>자주 놓치는 실수 — 첫 주 안에 반드시 숙지</p>
+  </div>
+  <div class="alert alert-warn">
+    <div class="alert-title">⚠️ 종시·학정 바탕화면 복사본 필수</div>
+    마이박스 파일은 학부모 실시간 문의 대응에 느림 → 반드시 바탕화면 복사본을 열어두고 사용
+  </div>
+  <div class="alert alert-warn">
+    <div class="alert-title">⚠️ 시험 감독 시 핸드폰 수거 빠짐없이</div>
+    치팅 발생 시 선생님·학원 모두 곤란 · 불필요한 물건 바닥에도 놓지 않도록 지도
+  </div>
+  <div class="alert alert-warn">
+    <div class="alert-title">⚠️ 결석 연락 순서</div>
+    학생 먼저 연락 → 무응답·결석 답장 시 즉시 학부모에게 추가 연락
+  </div>
+  <div class="alert alert-warn">
+    <div class="alert-title">⚠️ 현금영수증 ↔ 아카 처리는 세트</div>
+    현금영수증 발행 후 반드시 아카에서 '결제완료' 처리까지 완료 — 누락 주의
+  </div>
+  <div class="alert alert-warn">
+    <div class="alert-title">⚠️ 마감 시 서명된 시간표 사진 업로드까지 완료해야 퇴근</div>
+    전자기기 전원 차단 → 중앙제어 동시정지 버튼 확인 → 사진 업로드 → 퇴근
+  </div>
+  <div class="alert alert-warn">
+    <div class="alert-title">⚠️ 생수 주문</div>
+    풀무원생수 1~2통 남으면 즉시 본 카톡 채널에서 주문
+  </div>
+  <div class="alert alert-info">
+    <div class="alert-title">💡 수업 30분 전 등원 연락</div>
+    5시/6시 30분/8시 — 아직 안 온 학생들 미리 전화로 확인
+  </div>
+  <div class="alert alert-tip">
+    <div class="alert-title">💡 카드 결제 후 장부 즉시 기재</div>
+    결제 후 장부 미기재 사례 발생 → 결제 즉시 이중 체크 습관화
+  </div>
+</div>
+
+</main>
+
+<script>
+// ── 페이지 전환 ──
+function goto(el, pageId) {
+  if (!pageId && el) pageId = el.dataset.page;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const page = document.getElementById('page-' + pageId);
+  if (page) page.classList.add('active');
+  const navItem = document.querySelector(`[data-page="${pageId}"]`);
+  if (navItem) navItem.classList.add('active');
+  window.scrollTo(0, 0);
+  // close search
+  document.getElementById('searchResults').classList.remove('show');
+  document.getElementById('searchInput').value = '';
+}
+
+// ── 체크박스 토글 ──
+function toggleCheck(li) {
+  li.classList.toggle('checked');
+}
+
+// ── 검색 데이터 ──
+const searchData = [
+  // 하루 루틴
+  { page:'daily-routine', cat:'하루 일과', title:'타임라인 전체', text:'출근 1:30 카톡 2:30 오픈 4시 학생 응대 9:30 마감 10시 퇴근 종합시간표 전체톡방' },
+  // 오픈 체크리스트
+  { page:'open-checklist', cat:'오픈 전 체크', title:'청소·청결 점검', text:'청소기 슬리퍼 창문 윈덱스 화장실 휴지 핸드타월 물비누 건빵 커피 종이컵 식수대 얼음' },
+  { page:'open-checklist', cat:'오픈 전 체크', title:'시험지·서류 준비', text:'시험지 폴더 원장님반 종시 학정 바탕화면 인터뷰시트 단어시험지 20장' },
+  { page:'open-checklist', cat:'오픈 전 체크', title:'현금영수증·아카 처리', text:'현금영수증 발행 아카 결제완료' },
+  // 마감
+  { page:'close-checklist', cat:'마감 루틴', title:'마감 체크리스트', text:'쓰레기 분리수거 익일 시간표 출력 물통 전자기기 전원 차단 중앙제어 사진 단체카톡' },
+  // 주간월간
+  { page:'weekly-checklist', cat:'주간·월간', title:'요일별 정기 업무', text:'월요일 화요일 수요일 목요일 금요일 토요일 화분 창문 블로그 카페 프린터' },
+  { page:'weekly-checklist', cat:'주간·월간', title:'날짜별 월간 업무', text:'1일 5일 15일 20일 29일 말일 미수금 안내 교육비 결제 학생인원현황 수업일지 현금시재' },
+  // 상담
+  { page:'consult', cat:'신입생 상담', title:'전화 문의 확인 사항', text:'학생 이름 학교 소개자 타학원 시간표 이전학원 성적 상담 전화 멘트' },
+  { page:'consult', cat:'신입생 상담', title:'상담비·예약 잡기', text:'상담비 3만원 원장님 스케줄 조율 대기 안내' },
+  { page:'consult', cat:'신입생 상담', title:'등록 확정 후 처리', text:'카톡방 생성 반톡방 초대 원비 안내 아카 입학 종시 학정 식별번호 사진' },
+  // 시험
+  { page:'exam', cat:'시험 관리', title:'수업 전 시험 준비', text:'시험지 배부 20분 전 40분 전 감독 핸드폰 수거 답지 채점 버전 불일치' },
+  { page:'exam', cat:'시험 관리', title:'예외 상황·오답 지도', text:'시험 못 본 재시험 오답 단어 30번 15번 별표 세모 오답노트 사물함' },
+  // 결석
+  { page:'absence', cat:'결석 연락', title:'미출석 학생 연락 절차', text:'결석 지각 학생 카톡 학부모 연락 결석대장 종합시간표' },
+  // 결제
+  { page:'payment', cat:'결제', title:'카드 결제·장부 기재', text:'카드 결제 장부 교재비 영수증 납입 처리' },
+  { page:'payment', cat:'결제', title:'현금영수증 발행 방법', text:'현금영수증 단말기 전화번호 사업자 자진발행 카톡 안내' },
+  { page:'payment', cat:'결제', title:'납입 취소·이월 처리', text:'취소 카드 변경 승인내역 납입내역 이월 중단 과목' },
+  // 환불
+  { page:'refund', cat:'환불 처리', title:'환불 기준 및 계산', text:'환불 3회 이하 4회 이상 결제금액 8회 미진행 횟수 계산 계좌' },
+  // 미납
+  { page:'unpaid', cat:'미납 관리', title:'미납 조회·자동발송 설정', text:'미납 납입분석 전체선택 엑셀 자동발송 SMS 수강료안내 확장옵션' },
+  { page:'unpaid', cat:'미납 관리', title:'독촉 발송 타이밍', text:'미납 안내 1차 5일 15일 29일 독촉 카톡' },
+  // 내신
+  { page:'naesin', cat:'내신 기간', title:'내신 기간 기본 구조', text:'내신 4주 5주 시간표 직보 단어시험 교재 시험범위' },
+  { page:'naesin', cat:'내신 기간', title:'교재 구성·인쇄', text:'자습서 EXAM 워크북 모의고사 모아찍기 OCR 북마크 폴더 저장' },
+  { page:'naesin', cat:'내신 기간', title:'직보·내신 후 처리', text:'직보 시험 전날 스캔 기출 타과목 시험지' },
+  // 스캔
+  { page:'scan', cat:'스캔·PDF', title:'PDF 작업 방법', text:'OCR 스캔 북마크 삽입 추출 회전 인쇄 스냅샷 카메라 아이콘' },
+  // 청결
+  { page:'cleaning', cat:'청결 관리', title:'매일·주간 청결 체크', text:'청소기 정수기 슬리퍼 소독 쓰레기 분리수거 화분 창문 프린터' },
+  // 비품
+  { page:'supplies', cat:'비품 주문', title:'비품별 주문처·타이밍', text:'생수 풀무원 A4 쿠팡 제본 표지 스프링 쓰레기봉투 커피 토너 NPG90 NPG88 프린터' },
+  // 시보기
+  { page:'siboги', cat:'시보기', title:'시보기 알람 설정·삭제', text:'시보기 타이머 종 잠금 버튼 기억 소거 알람 점멸등 3번 종소리 4번 22시' },
+  // 중단자
+  { page:'dropout', cat:'중단자 처리', title:'중단 접수 및 환불 처리', text:'중단 퇴원 환불 계좌 장부 인원 정리 종시 아카' },
+  // 신입 필독
+  { page:'tips', cat:'신입 필독', title:'자주 놓치는 포인트 6가지', text:'바탕화면 종시 학정 핸드폰 수거 학부모 연락 현금영수증 아카 마감 사진 퇴근 생수' },
+];
+
+// ── 검색 ──
+const searchInput = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
+
+searchInput.addEventListener('input', function() {
+  const q = this.value.trim();
+  if (!q) { searchResults.classList.remove('show'); return; }
+
+  const results = searchData.filter(d =>
+    d.title.includes(q) || d.text.includes(q) || d.cat.includes(q)
+  ).slice(0, 8);
+
+  if (!results.length) {
+    searchResults.innerHTML = `<div class="sr-empty">검색 결과가 없습니다</div>`;
+    searchResults.classList.add('show');
+    return;
+  }
+
+  searchResults.innerHTML = results.map(r => {
+    const preview = r.text.replace(new RegExp(q, 'gi'), m => `<mark>${m}</mark>`).substring(0, 60) + '...';
+    return `<div class="sr-item" onclick="goto(null,'${r.page}')">
+      <div class="sr-cat">${r.cat}</div>
+      <div class="sr-title">${r.title.replace(new RegExp(q, 'gi'), m => `<mark>${m}</mark>`)}</div>
+      <div class="sr-preview">${preview}</div>
+    </div>`;
+  }).join('');
+  searchResults.classList.add('show');
+});
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.search-wrap')) {
+    searchResults.classList.remove('show');
+  }
+});
+
+searchInput.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') { searchResults.classList.remove('show'); this.value = ''; }
+});
+</script>
+</body>
+</html>
